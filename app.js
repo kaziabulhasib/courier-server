@@ -23,7 +23,7 @@ app.use(compression());
 
 app.use(express.json());
 
-// GLOBAL RATE LIMITER
+// GLOBAL RATE LIMITE
 // app.use(limiter)
 
 app.use("/api/docs", swaggerUI.serve, swaggerUI.setup(swaggerSpec));
