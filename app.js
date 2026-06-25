@@ -8,6 +8,7 @@ import swaggerUI from "swagger-ui-express";
 import cookieParser from "cookie-parser";
 
 import { swaggerSpec } from "./config/swagger.js";
+import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 dotenv.config();
 
 const app = express();
@@ -33,5 +34,8 @@ app.get("/health", (req, res) => {
     message: "Server is healthy",
   });
 });
+
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 export default app;
